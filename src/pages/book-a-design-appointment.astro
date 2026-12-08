@@ -1,4 +1,5 @@
 ---
+import NewsletterOptIn from '../components/NewsletterOptIn.astro';
 import Page from '../layouts/Page.astro';
 import { site } from '../data/site';
 ---
@@ -28,6 +29,7 @@ import { site } from '../data/site';
           <div class="field"><label for="a-when">Preferred appointment time</label><input id="a-when" name="preferred" placeholder="e.g. Saturday morning, or a date" /></div>
         </div>
         <div class="field"><label for="a-notes">Anything we should know? <span class="caption">(optional)</span></label><textarea id="a-notes" name="notes" rows="3" placeholder="The room, the house, what you have in mind — or nothing at all."></textarea></div>
+        <NewsletterOptIn />
         <div><button class="z-btn z-btn--primary" type="submit">Request the appointment</button></div>
         <p class="caption">Or call the showroom on <a href={site.phoneHref}>{site.phone}</a>. <a href="/privacy">Privacy</a>.</p>
       </form>
@@ -52,6 +54,7 @@ import { site } from '../data/site';
           <div class="field"><label for="t-stage">Stage and timescale</label><select id="t-stage" name="stage"><option>Early design — specifying now</option><option>Tender in the next 3 months</option><option>On site — supply needed within 6 months</option><option>Future pipeline</option></select></div>
         </div>
         <div class="field"><label for="t-notes">What you need from us</label><textarea id="t-notes" name="notes" rows="3" placeholder="Kitchens, bathrooms or both; brands in mind; whether you want a showroom visit for the design team."></textarea></div>
+        <NewsletterOptIn />
         <div><button class="z-btn z-btn--primary" type="submit">Send to the projects team</button></div>
         <p class="caption">Or call the Warrington project office on <a href={site.projectsPhoneHref}>{site.projectsPhone}</a>. <a href="/privacy">Privacy</a>.</p>
       </form>

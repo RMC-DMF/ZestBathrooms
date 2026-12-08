@@ -1,4 +1,5 @@
 ---
+import NewsletterOptIn from '../../components/NewsletterOptIn.astro';
 import Page from '../../layouts/Page.astro';
 import { getCollection } from 'astro:content';
 import { sections } from '../../data/site';
@@ -18,8 +19,9 @@ const houses = (await getCollection('brands', (b) => b.data.category === 'Tiles 
         <label class="tick"><input type="radio" name="delivery" value="Collect in the showroom with a designer" checked /> Collect them in the Chester showroom, with a designer</label>
         <label class="tick"><input type="radio" name="delivery" value="Post them to me" /> Post them to me</label>
       </fieldset>
+      <NewsletterOptIn />
       <div><button class="z-btn z-btn--primary" type="submit">Request the samples</button></div>
-      <p class="caption">We use your details only to arrange your samples. <a href="/privacy">Privacy</a>.</p>
+      <p class="caption">We use your details to handle your request and keep a record of it. We only send news if you tick the box. <a href="/privacy">Privacy</a>.</p>
     </form>
   </section>
 </Page>

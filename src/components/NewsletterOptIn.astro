@@ -1,0 +1,11 @@
+---
+// Unticked by default: marketing consent must be an active choice (UK GDPR / PECR).
+// Keep this wording in step with CONSENT_WORDING in netlify/functions/submission-created.mjs,
+// which stores it against the contact in Mailchimp as the record of consent.
+export const WORDING = 'Send me occasional news and offers from the Zest showroom. I can unsubscribe at any time.';
+---
+<label class="optin"><input type="checkbox" name="newsletter" value="yes" /> <span>{WORDING}</span></label>
+<style>
+  .optin { display: flex; align-items: flex-start; gap: 12px; padding: 6px 0; font-weight: 400; font-size: 15px; cursor: pointer; }
+  .optin input { flex: 0 0 auto; width: 20px !important; height: 20px; min-height: 0 !important; margin: 2px 0 0; padding: 0; accent-color: var(--accent); }
+</style>
