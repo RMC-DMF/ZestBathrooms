@@ -136,7 +136,7 @@ export const handler = async (event) => {
   const when = new Date(payload.created_at || Date.now()).toLocaleString('en-GB', { timeZone: 'Europe/London' });
   const lines = [`${payload.form_name} — ${when}`];
   for (const [k, label] of NOTE_FIELDS) if (text(d[k])) lines.push(`${label}: ${text(d[k])}`);
-  lines.push(optedIn ? `Marketing consent: ticked "${CONSENT_WORDING}" on ${text(d.referrer) || 'the website'}${DOUBLE_OPTIN ? ' (confirmation email sent)' : ''}` : 'Marketing consent: not given');
+  lines.push(optedIn ? `Marketing consent: ticked “${CONSENT_WORDING}” on ${text(d.referrer) || 'the website'}${DOUBLE_OPTIN ? ' (confirmation email sent)' : ''}` : 'Marketing consent: not given');
   await mc('POST', `${memberPath}/notes`, { note: lines.join('\n').slice(0, 1000) });
 
   return { statusCode: 200, body: 'ok' };
