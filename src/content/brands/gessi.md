@@ -46,7 +46,7 @@ whyZest:
 - Gessi is a specification brand. Which valve, which rough-in, which finish on which wall — these are the decisions that make a Gessi bathroom work, and they are made in the design appointment, not the checkout.
 faqs:
 - q: Is Gessi more expensive than other Italian brassware?
-  a: It sits at the top of the market alongside AXOR and Dornbracht. The design appointment will show you where the money goes and where it needn't.
+  a: It sits at the top of the market alongside AXOR. The design appointment will show you where the money goes and where it needn't.
 - q: Can I match finishes across the bathroom and kitchen?
   a: Yes — Gessi makes kitchen taps in the same finishes, which is one reason we design both rooms together.
 - q: What is Gessi Haute Culture?

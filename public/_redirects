@@ -114,3 +114,6 @@ https://www.zestbathroomsandkitchens.co.uk/* https://zestbathroomsandkitchens.co
 /kitchens/cost-guide /kitchens 302
 /bathrooms/cost-guide /bathrooms 302
 /projects/register   /projects/enquire   301
+
+# Dornbracht no longer sold (Dec 2026)
+/brands/dornbracht /brands#brassware 301
