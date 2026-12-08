@@ -128,8 +128,12 @@ export const handler = async (event) => {
 
   const tags = [{ name: form.tag, status: 'active' }, { name: 'website-enquiry', status: 'active' }];
   if (form.interest) tags.push({ name: form.interest, status: 'active' });
-  if (payload.form_name === 'design-appointment' && /kitchen/i.test(text(d.room) + text(d.interest))) tags.push({ name: 'kitchens', status: 'active' });
-  if (payload.form_name === 'design-appointment' && /bath/i.test(text(d.room) + text(d.interest))) tags.push({ name: 'bathrooms', status: 'active' });
+  if (payload.form_name === 'design-appointment') {
+    const room = text(d.room) + ' ' + text(d.interest);
+    const both = /\bboth\b/i.test(text(d.room));
+    if (both || /kitchen/i.test(room)) tags.push({ name: 'kitchens', status: 'active' });
+    if (both || /bath|gessi/i.test(room)) tags.push({ name: 'bathrooms', status: 'active' });
+  }
   if (optedIn) tags.push({ name: 'newsletter-optin', status: 'active' });
   await mc('POST', `${memberPath}/tags`, { tags });
 
