@@ -59,15 +59,3 @@ With SieMatic, we can help you incorporate technology that enhances the experien
 Whether you’re planning a new kitchen in a modern apartment or a heritage home, this year’s trends are all about elevated living, timeless quality, and effortless design.
 
 At Zest, we don’t just follow trends we translate them into kitchens that work for real life. As an approved SieMatic dealer, we offer the expertise, inspiration and product knowledge to guide you every step of the way.
-
-#Kitchen design trends #Luxury kitchen interiors #Modern kitchen ideas #Timeless kitchen design #Bespoke kitchens #Functional kitchen layouts #Design inspiration #High-end kitchen finish
-
-Recent Blog Posts
-
-What Makes a Luxury Kitchen? 7 Details Worth Investing In
-
-Why Wellness Has Moved from the Spa to the Bathroom
-
-Luxury Kitchen Trends 2026: What High-End Clients Really Want
-
-## Ready to Elevate Your Space?

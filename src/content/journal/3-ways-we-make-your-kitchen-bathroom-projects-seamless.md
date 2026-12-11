@@ -33,13 +33,3 @@ Every project depends on the quality and reliability of its components. We speci
 Zest is chosen as a partner because we don’t just supply kitchens and bathrooms—we solve problems and remove stress from complex projects. From coordinating multi-unit developments to handling specification changes and site challenges, our process ensures precision, reliability, and consistency. By working exclusively on project supply, we understand the pressures and requirements of the construction and design industry. Every project benefits from our experience, attention to detail, and trusted [brands.](/brands)
 
 Learn more about how we manage every stage of [project supply](/projects/how-we-work) to ensure seamless delivery.
-
-Recent Blog Posts
-
-What Makes a Luxury Kitchen? 7 Details Worth Investing In
-
-Why Wellness Has Moved from the Spa to the Bathroom
-
-Luxury Kitchen Trends 2026: What High-End Clients Really Want
-
-## Ready to Elevate Your Space?

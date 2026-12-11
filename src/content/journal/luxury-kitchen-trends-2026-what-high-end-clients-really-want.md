@@ -89,13 +89,3 @@ As luxury kitchen trends evolve, SieMatic continues to stand apart through its b
 At Zest Bathrooms & Kitchens, we work closely with homeowners, interior designers, architects, and developers to create bespoke SieMatic kitchens tailored to each project.
 
 Our approach focuses on delivering kitchens that feel personal, functional, and enduring — designed not only for visual impact but for the realities of modern living.
-
-Recent Blog Posts
-
-What Makes a Luxury Kitchen? 7 Details Worth Investing In
-
-Why Wellness Has Moved from the Spa to the Bathroom
-
-Luxury Kitchen Trends 2026: What High-End Clients Really Want
-
-## Ready to Elevate Your Space?

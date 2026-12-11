@@ -129,13 +129,3 @@ From contemporary handleless kitchens to more individual, characterful schemes, 
 Whether you are renovating an existing property, planning a new-build home or creating an open-plan kitchen and living space, our design team can help you explore the possibilities.
 
 [Book a private Kitchen Design Consultation](/contact) in Chester and discover how thoughtful design can transform the way your kitchen looks, feels and functions.
-
-Recent Blog Posts
-
-What Makes a Luxury Kitchen? 7 Details Worth Investing In
-
-Why Wellness Has Moved from the Spa to the Bathroom
-
-Luxury Kitchen Trends 2026: What High-End Clients Really Want
-
-## Ready to Elevate Your Space?

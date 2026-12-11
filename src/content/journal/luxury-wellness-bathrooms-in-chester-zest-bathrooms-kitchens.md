@@ -82,14 +82,4 @@ From beautifully crafted sanitaryware and brassware to integrated wellness solut
 
 Rather than simply supplying products, we work collaboratively with our clients to create bathrooms that enhance how people live and experience their homes.
 
-[Explore luxury bathrooms](/journal?filter=2)
-
-Recent Blog Posts
-
-What Makes a Luxury Kitchen? 7 Details Worth Investing In
-
-Why Wellness Has Moved from the Spa to the Bathroom
-
-Luxury Kitchen Trends 2026: What High-End Clients Really Want
-
-## Ready to Elevate Your Space?
+[Explore luxury bathrooms](/bathrooms)

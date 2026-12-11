@@ -96,20 +96,9 @@ The result is bathrooms that feel fresh, luxurious and effortlessly modern.
 
 *D'Art by Novello*
 
-#Luxury bathroom design #Bathroom trends #Smart bathroom ideas #Wellness bathrooms #Nature-driven material #Spa-inspired design #Modern bathrooms
 
 ## Ready to Explore the Latest in Bathroom Design?
 
 Whether you are planning a new bathroom or designing for a high end residential project these 2026 trends offer a powerful direction for creating calming, modern and luxurious spaces.
 
-Explore more ideas and see the [latest bathroom inspiration](/journal?filter=2).
-
-Recent Blog Posts
-
-What Makes a Luxury Kitchen? 7 Details Worth Investing In
-
-Why Wellness Has Moved from the Spa to the Bathroom
-
-Luxury Kitchen Trends 2026: What High-End Clients Really Want
-
-## Ready to Elevate Your Space?
+Explore more ideas and see the [latest bathroom inspiration](/bathrooms).

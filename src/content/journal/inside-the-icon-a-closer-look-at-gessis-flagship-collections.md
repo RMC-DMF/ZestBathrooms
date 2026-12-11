@@ -35,16 +35,3 @@ Whether it’s a penthouse suite, boutique hotel, or statement cloakroom, Gessi 
 ## Zest: Your Partner in Bathroom Excellence
 
 As the UK’s trusted supplier to design professionals and developers, we don’t just supply premium products — we bring 30 years of project insight and technical knowledge to every specification. With direct relationships across Europe’s leading bathroom brands, including Gessi, we help you create bathrooms that are visually striking, intelligently designed, and built around your vision.
-
-#Gessi ICON collection #Luxury bathroom hardware #Italian bathroom design #Designer bathroom fittings  
-#Premium bathroom brands #Architectural bathroom interiors #High-end bathroom accessories #Contemporary bathroom trends
-
-Recent Blog Posts
-
-What Makes a Luxury Kitchen? 7 Details Worth Investing In
-
-Why Wellness Has Moved from the Spa to the Bathroom
-
-Luxury Kitchen Trends 2026: What High-End Clients Really Want
-
-## Ready to Elevate Your Space?

@@ -85,14 +85,4 @@ This balance between technology and design is what allows intelligent bathrooms 
 
 Whether you are planning a new intelligent bathroom or specifying for a high-end residential project, these design trends offer a clear direction for creating calming and beautifully integrated spaces where technology enhances modern luxury rather than overpowering it.
 
-Explore more ideas and see the [latest bathroom inspiration](/journal?filter=2).
-
-Recent Blog Posts
-
-What Makes a Luxury Kitchen? 7 Details Worth Investing In
-
-Why Wellness Has Moved from the Spa to the Bathroom
-
-Luxury Kitchen Trends 2026: What High-End Clients Really Want
-
-## Ready to Elevate Your Space?
+Explore more ideas and see the [latest bathroom inspiration](/bathrooms).

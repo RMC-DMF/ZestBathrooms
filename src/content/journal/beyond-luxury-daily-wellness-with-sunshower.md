@@ -29,15 +29,3 @@ Whether for homes, hotels, or wellness spaces, Sunshower brings spa-like wellbei
 > What I love is how effortlessly Sunshower fits into my daily shower routine. No hassle, no extra time: with one touch I safely and responsibly enjoy the sun and warmth without leaving my home
 
 At Zest Chester, we have two working Sunshower displays available to view. Step inside, feel the warmth, and discover how light therapy could transform your daily wellness routine. We’re happy to offer personal demos, so you can experience the health benefits first-hand.
-
-#Bathroom wellness #Sunshower light therapy #Infrared & UV wellness #Well-being bathrooms #Daily wellness rituals #Spa-inspired bathroom design #Luxury bathroom features #Wellness technology in bathrooms
-
-Recent Blog Posts
-
-What Makes a Luxury Kitchen? 7 Details Worth Investing In
-
-Why Wellness Has Moved from the Spa to the Bathroom
-
-Luxury Kitchen Trends 2026: What High-End Clients Really Want
-
-## Ready to Elevate Your Space?

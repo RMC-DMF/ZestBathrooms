@@ -68,13 +68,3 @@ Furniture-style cabinetry, consistent material palettes and integrated storage s
 In 2026, kitchen design is less about trends and more about longevity, clarity and experience. It’s about spaces that feel intuitive, calm and beautifully resolved.
 
 SieMatic doesn’t just follow these trends — it defines them. Through its _Beyond Kitchens_ philosophy, it creates environments that elevate everyday living, proving that the modern kitchen is no longer just a room, but a way of life.
-
-Recent Blog Posts
-
-What Makes a Luxury Kitchen? 7 Details Worth Investing In
-
-Why Wellness Has Moved from the Spa to the Bathroom
-
-Luxury Kitchen Trends 2026: What High-End Clients Really Want
-
-## Ready to Elevate Your Space?

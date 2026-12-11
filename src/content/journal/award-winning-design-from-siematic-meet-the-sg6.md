@@ -25,16 +25,3 @@ Elegant rounded shapes and a distinctive handle concept give the SG6 its signatu
 ## Explore SieMatic with Zest
 
 Whether you’re planning a new kitchen or simply looking for design inspiration, our team is here to help. We’ll guide you through SieMatic’s latest collections and work with you to create a space that balances form, function, and individuality.
-
-  
-#SieMatic SG6 #Red Dot Design Award #Kitchen Design #Luxury Kitchens #URBAN Style #Modular Kitchen #Contemporary Kitchen Design
-
-Recent Blog Posts
-
-What Makes a Luxury Kitchen? 7 Details Worth Investing In
-
-Why Wellness Has Moved from the Spa to the Bathroom
-
-Luxury Kitchen Trends 2026: What High-End Clients Really Want
-
-## Discover SieMatic Luxury Kitchens at Zest
