@@ -1,0 +1,17 @@
+---
+/**
+ * The two questions every form asks, so enquiries can be sorted and the source counted.
+ * - enquiry_type: required. Shown as a choice, or sent as a fixed hidden value where the form already decides it
+ *   (a kitchen brochure request is a kitchen enquiry; the projects form is a trade enquiry).
+ * - heard: optional "How did you hear about us?".
+ * The Mailchimp function (netlify/functions/submission-created.mjs) reads both by these names.
+ */
+interface Props { id: string; type?: string; fixed?: boolean; heard?: boolean }
+const { id, type, fixed = false, heard = true } = Astro.props;
+export const TYPES = ['Kitchen', 'Bathroom', 'Both', 'Development or trade project'];
+const SOURCES = ['Google search', 'Google Maps', 'Recommendation from someone we know', 'Architect, designer or builder', 'Social media', 'Walked past the showroom', 'Been to Zest before', 'Brochure, magazine or event', 'Other'];
+---
+{fixed
+  ? <input type="hidden" name="enquiry_type" value={type} />
+  : <div class="field"><label for={`${id}-type`}>What is it about?</label><select id={`${id}-type`} name="enquiry_type" required><option value="" disabled selected={!type}>Choose one</option>{TYPES.map((t) => <option selected={t === type}>{t}</option>)}</select></div>}
+{heard && <div class="field"><label for={`${id}-heard`}>How did you hear about us? <span class="caption">(optional)</span></label><select id={`${id}-heard`} name="heard"><option value="">Prefer not to say</option>{SOURCES.map((s) => <option>{s}</option>)}</select></div>}

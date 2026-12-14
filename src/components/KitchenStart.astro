@@ -1,0 +1,76 @@
+---
+/**
+ * Three ways to start a kitchen: book a visit, send plans, or ask for a call.
+ * The two forms are ordinary Netlify forms, so they arrive with the same notifications as the booking form
+ * (as long as Netlify's form notifications are set for all forms, or these two are added).
+ */
+import NewsletterOptIn from './NewsletterOptIn.astro';
+import EnquiryFields from './EnquiryFields.astro';
+import { site } from '../data/site';
+interface Props { page: string; id?: string }
+const { page, id = 'start' } = Astro.props;
+---
+<section class="wrap section kstart" id={id}>
+  <div class="z-heading" style="margin-bottom:var(--space-7)"><span class="z-eyebrow">Getting started</span><h2>Three ways to start.</h2></div>
+  <div class="kstart__grid">
+    <div class="kstart__card">
+      <span class="kstart__n">01</span>
+      <h3>Book a kitchen design appointment</h3>
+      <p>An hour in the Chester showroom with a kitchen designer, among the four SieMatic displays. Free, and you don't need to bring anything.</p>
+      <a class="z-btn z-btn--primary" href="/book-a-design-appointment">Book an appointment</a>
+    </div>
+
+    <form class="kstart__card stack" name="kitchen-plans" method="POST" data-netlify="true" netlify-honeypot="company-website" enctype="multipart/form-data" action="/thank-you?type=plans">
+      <span class="kstart__n">02</span>
+      <h3>Send us your plans</h3>
+      <p>Architect's drawings, a floor plan or a photo of a sketch with measurements. A kitchen designer will look at them and come back to you.</p>
+      <input type="hidden" name="form-name" value="kitchen-plans" /><input type="hidden" name="subject" value="New website enquiry: Kitchen plans sent" data-subject /><input type="hidden" name="page" value={page} />
+      <p class="honey"><label>Leave this empty <input name="company-website" /></label></p>
+      <div class="field"><label for={`${id}-p-name`}>Your name</label><input id={`${id}-p-name`} name="name" required autocomplete="name" /></div>
+      <div class="field"><label for={`${id}-p-email`}>Email</label><input id={`${id}-p-email`} name="email" type="email" required autocomplete="email" /></div>
+      <div class="field"><label for={`${id}-p-phone`}>Phone <span class="caption">(optional)</span></label><input id={`${id}-p-phone`} name="phone" type="tel" autocomplete="tel" /></div>
+      <div class="field"><label for={`${id}-p-postcode`}>Postcode of the house <span class="caption">(optional)</span></label><input id={`${id}-p-postcode`} name="postcode" autocomplete="postal-code" /></div>
+      <div class="field"><label for={`${id}-p-file`}>Your plans <span class="caption">(PDF or image, up to 8 MB)</span></label><input id={`${id}-p-file`} name="plans" type="file" required accept=".pdf,.jpg,.jpeg,.png,.heic,.webp,application/pdf,image/*" data-maxbytes="8000000" /></div>
+      <div class="field"><label for={`${id}-p-notes`}>Anything we should know? <span class="caption">(optional)</span></label><textarea id={`${id}-p-notes`} name="notes" rows="3"></textarea></div>
+      <EnquiryFields id={`${id}-p`} type="Kitchen" />
+      <NewsletterOptIn />
+      <div><button class="z-btn z-btn--primary" type="submit">Send the plans</button></div>
+    </form>
+
+    <form class="kstart__card stack" name="kitchen-callback" method="POST" data-netlify="true" netlify-honeypot="company-website" action="/thank-you?type=callback">
+      <span class="kstart__n">03</span>
+      <h3>Ask a kitchen designer to call you</h3>
+      <p>Tell us when suits and a kitchen designer will ring. Or call the showroom now on <a href={site.phoneHref}>{site.phone}</a>.</p>
+      <input type="hidden" name="form-name" value="kitchen-callback" /><input type="hidden" name="subject" value="New website enquiry: Kitchen call-back request" data-subject /><input type="hidden" name="page" value={page} />
+      <p class="honey"><label>Leave this empty <input name="company-website" /></label></p>
+      <div class="field"><label for={`${id}-c-name`}>Your name</label><input id={`${id}-c-name`} name="name" required autocomplete="name" /></div>
+      <div class="field"><label for={`${id}-c-phone`}>Phone</label><input id={`${id}-c-phone`} name="phone" type="tel" required autocomplete="tel" /></div>
+      <div class="field"><label for={`${id}-c-email`}>Email <span class="caption">(optional)</span></label><input id={`${id}-c-email`} name="email" type="email" autocomplete="email" /></div>
+      <div class="field"><label for={`${id}-c-when`}>Best time to call</label><select id={`${id}-c-when`} name="preferred"><option>Any time in showroom hours</option><option>Morning</option><option>Lunchtime</option><option>Afternoon</option><option>Saturday</option></select></div>
+      <EnquiryFields id={`${id}-c`} type="Kitchen" />
+      <NewsletterOptIn />
+      <div><button class="z-btn z-btn--primary" type="submit">Request a call</button></div>
+    </form>
+  </div>
+  <p class="caption" style="margin-top:var(--space-5)">We use your details to handle your request and keep a record of it. We only send news if you tick the box. <a href="/privacy">Privacy</a>.</p>
+</section>
+<script>
+  // Netlify accepts up to 8 MB per submission: say so before the upload rather than after
+  document.querySelectorAll<HTMLInputElement>('input[type=file][data-maxbytes]').forEach((input) => {
+    input.addEventListener('change', () => {
+      const max = Number(input.dataset.maxbytes);
+      const f = input.files?.[0];
+      input.setCustomValidity(f && f.size > max ? 'That file is over 8 MB. Please send a smaller PDF or photo, or email it to the showroom.' : '');
+      input.reportValidity();
+    });
+  });
+</script>
+<style>
+  .kstart__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
+  .kstart__card { border-top: var(--hairline) solid var(--line); padding-top: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+  .kstart__card > p { color: var(--slate); font-size: 16px; line-height: 1.6; }
+  .kstart__card .z-btn { align-self: flex-start; }
+  .kstart__n { font-size: 13px; letter-spacing: .12em; color: var(--slate-muted); }
+  .kstart textarea { resize: vertical; }
+  @media (max-width: 1000px) { .kstart__grid { grid-template-columns: 1fr; gap: var(--space-8); } }
+</style>

@@ -1,4 +1,5 @@
 ---
+import EnquiryFields from '../components/EnquiryFields.astro';
 import NewsletterOptIn from '../components/NewsletterOptIn.astro';
 import Page from '../layouts/Page.astro';
 import { site } from '../data/site';
@@ -21,7 +22,7 @@ import { site } from '../data/site';
           <div class="field"><label for="a-phone">Phone</label><input id="a-phone" name="phone" type="tel" required autocomplete="tel" /></div>
         </div>
         <div class="grid grid--2" style="gap:var(--space-4)">
-          <div class="field"><label for="a-room">What are we designing?</label><select id="a-room" name="room"><option>A kitchen</option><option>A bathroom</option><option>Both</option><option>Gessi Haute Culture preview</option><option>Not sure yet</option></select></div>
+          <div class="field"><label for="a-room">What are we designing?</label><select id="a-room" name="room" required><option>A kitchen</option><option>A bathroom</option><option>Both</option><option>Gessi Haute Culture preview</option><option>Not sure yet</option></select></div>
           <div class="field"><label for="a-postcode">Postcode of the house</label><input id="a-postcode" name="postcode" autocomplete="postal-code" placeholder="CH1 …" /></div>
         </div>
         <div class="grid grid--2" style="gap:var(--space-4)">
@@ -29,6 +30,7 @@ import { site } from '../data/site';
           <div class="field"><label for="a-when">Preferred appointment time</label><input id="a-when" name="preferred" placeholder="e.g. Saturday morning, or a date" /></div>
         </div>
         <div class="field"><label for="a-notes">Anything we should know? <span class="caption">(optional)</span></label><textarea id="a-notes" name="notes" rows="3" placeholder="The room, the house, what you have in mind — or nothing at all."></textarea></div>
+        <EnquiryFields id="a" type="Kitchen" fixed /><!-- enquiry_type follows the "What are we designing?" answer; see script -->
         <NewsletterOptIn />
         <div><button class="z-btn z-btn--primary" type="submit">Request the appointment</button></div>
         <p class="caption">Or call the showroom on <a href={site.phoneHref}>{site.phone}</a>. <a href="/privacy">Privacy</a>.</p>
@@ -54,6 +56,7 @@ import { site } from '../data/site';
           <div class="field"><label for="t-stage">Stage and timescale</label><select id="t-stage" name="stage"><option>Early design — specifying now</option><option>Tender in the next 3 months</option><option>On site — supply needed within 6 months</option><option>Future pipeline</option></select></div>
         </div>
         <div class="field"><label for="t-notes">What you need from us</label><textarea id="t-notes" name="notes" rows="3" placeholder="Kitchens, bathrooms or both; brands in mind; whether you want a showroom visit for the design team."></textarea></div>
+        <EnquiryFields id="t" type="Development or trade project" fixed />
         <NewsletterOptIn />
         <div><button class="z-btn z-btn--primary" type="submit">Send to the projects team</button></div>
         <p class="caption">Or call the Warrington project office on <a href={site.projectsPhoneHref}>{site.projectsPhone}</a>. <a href="/privacy">Privacy</a>.</p>
@@ -75,10 +78,16 @@ import { site } from '../data/site';
       (document.getElementById('aside-trade') as HTMLElement).hidden = who !== 'trade';
     };
     btns.forEach((b) => b.addEventListener('click', () => show(b.dataset.who!)));
+    // "What is it about?" is answered by "What are we designing?" on this form
+    const room = document.getElementById('a-room') as HTMLSelectElement;
+    const type = document.querySelector<HTMLInputElement>('#form-home input[name="enquiry_type"]')!;
+    const typeFor: Record<string, string> = { 'A kitchen': 'Kitchen', 'A bathroom': 'Bathroom', Both: 'Both', 'Gessi Haute Culture preview': 'Bathroom', 'Not sure yet': 'Not sure yet' };
+    const syncType = () => { type.value = typeFor[room.value] ?? 'Not sure yet'; };
+    room.addEventListener('change', syncType); syncType();
     const q = new URLSearchParams(location.search);
     if (q.get('who') === 'trade') show('trade');
     const i = q.get('interest');
-    if (i) { (document.getElementById('interest') as HTMLInputElement).value = i; if (i === 'haute-culture') (document.getElementById('a-room') as HTMLSelectElement).value = 'Gessi Haute Culture preview'; }
+    if (i) { (document.getElementById('interest') as HTMLInputElement).value = i; if (i === 'haute-culture') (document.getElementById('a-room') as HTMLSelectElement).value = 'Gessi Haute Culture preview'; syncType(); }
   </script>
 </Page>
 <style>

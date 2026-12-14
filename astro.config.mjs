@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import noPlaceholders from './integrations/no-placeholders.mjs';
 
 // On Netlify (NETLIFY=true is set in every Netlify build) the adapter switches <Picture> to the
 // Netlify Image CDN: the build emits /.netlify/images?… URLs and each size/format is rendered on
@@ -13,7 +14,7 @@ export default defineConfig({
   site: 'https://zestbathroomsandkitchens.co.uk',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [sitemap({ filter: (p) => !/\/(thank-you|404)$/.test(p) })],
+  integrations: [noPlaceholders(), sitemap({ filter: (p) => !/\/(thank-you|404)$/.test(p) })],
   ...(adapter ? { adapter } : {}),
   image: { domains: [] },
 });

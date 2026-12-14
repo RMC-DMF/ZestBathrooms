@@ -7,6 +7,7 @@ import Gallery from '../../components/Gallery.astro';
 import KnownFor from '../../components/KnownFor.astro';
 import CaseStudyCard from '../../components/CaseStudyCard.astro';
 import FAQ from '../../components/FAQ.astro';
+import KitchenStart from '../../components/KitchenStart.astro';
 import { getCollection, getEntry } from 'astro:content';
 import imgs from '../../data/page-images.json';
 import { site } from '../../data/site';
@@ -33,4 +34,5 @@ const collections = [
   <Gallery images={imgs.siematic.gallery.map((src: string) => ({ src }))} max={7} eyebrow="In detail" title="Interiors, surfaces, light." />
   {studies.length > 0 && <section class="stone section"><div class="wrap"><div class="cluster" style="justify-content:space-between;align-items:flex-end;margin-bottom:var(--space-6)"><div class="z-heading"><span class="z-eyebrow">Recent SieMatic kitchens</span><h2>Designed in Chester.</h2></div><a class="z-btn z-btn--link" href="/kitchens/case-studies">All kitchen case studies <svg class="z-btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg></a></div><div class="grid grid--3">{studies.map((s) => <CaseStudyCard title={s.data.title} href={`/kitchens/case-studies/${s.id.split('/').pop()}`} image={s.data.hero?.src} summary={s.data.summary} tags={[{ label: 'Kitchen', accent: true }, ...(s.data.location ? [{ label: s.data.location.split(',')[0] }] : [])]} designer={s.data.designer} />)}</div></div></section>}
   <section class="wrap section"><div class="grid grid--2" style="gap:96px;align-items:start"><div><div class="z-heading" style="margin-bottom:var(--space-6)"><span class="z-eyebrow">Questions</span><h2>SieMatic, practically.</h2></div><FAQ items={brand?.data.faqs ?? []} openFirst /></div><div class="stack" style="padding:var(--space-6);background:var(--surface-raised);border:1px solid var(--line)"><span class="z-eyebrow">Brochures</span><h3>Pure, Urban, Classic, Mondial and the lookbook.</h3><p class="small" style="color:var(--slate)">Digital editions, sent straight away.</p><div><a class="z-btn z-btn--secondary" href="/kitchens/brochures">Request the brochures</a></div></div></div></section>
+  <KitchenStart page="/kitchens/siematic" />
 </Page>

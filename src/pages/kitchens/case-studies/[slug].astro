@@ -1,14 +1,25 @@
 ---
 import Study from '../../../layouts/Study.astro';
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
+import { relatedStudies } from '../../../lib/related';
+import { isPublishable } from '../../../lib/areas';
 export async function getStaticPaths() {
   const all = await getCollection('caseStudies', ({ data }) => data.room === 'kitchens' && !data.draft);
   return all.map((e) => ({ params: { slug: e.id.split('/').pop() }, props: { entry: e, all } }));
 }
 const { entry, all } = Astro.props;
 const { Content } = await render(entry);
-const related = all.filter((e) => e.id !== entry.id).slice(0, 3).map((e) => ({ title: e.data.title, href: `/kitchens/case-studies/${e.id.split('/').pop()}`, image: e.data.hero?.src, meta: [e.data.kind, e.data.location].filter(Boolean).join(' · ') }));
+// Town or county only (never a client name or address), and only where the content has one
+const related = relatedStudies(entry, all).map((e) => ({ title: e.data.title, href: `/kitchens/case-studies/${e.id.split('/').pop()}`, image: e.data.hero?.src, meta: [e.data.kind, e.data.location].filter(Boolean).join(' · ') }));
+const area = entry.data.area ? await getEntry('areas', entry.data.area) : undefined;
+const brand = entry.data.brands.includes('siematic') ? { label: 'SieMatic kitchens at Zest', href: '/kitchens/siematic' } : entry.data.brands.includes('burbidge') ? { label: 'Burbidge kitchens at Zest', href: '/brands/burbidge' } : { label: 'Kitchens at Zest', href: '/kitchens' };
+const links = [
+  ...(area && isPublishable(area) ? [{ label: `More of our work in ${area.data.title}`, href: `/areas/${area.id}` }] : []),
+  brand,
+  { label: 'How the free design service works', href: '/design-service' },
+  { label: 'Book a free design appointment', href: '/book-a-design-appointment' },
+];
 ---
-<Study title={entry.data.title} metaTitle={[entry.data.title, [entry.data.kind, entry.data.location].filter(Boolean).join(', ')].filter(Boolean).join(' — ')} description={entry.data.summary} accent="kitchens" eyebrow={`Kitchen case study${entry.data.location ? ' — ' + entry.data.location : ''}`} hero={entry.data.hero} gallery={entry.data.gallery} facts={[{ label: 'Location', value: entry.data.location }, { label: 'Interior designer', value: entry.data.collaborators.join(', ') }, { label: 'Completed', value: entry.data.date.getFullYear() }]} quote={entry.data.quote} designer={entry.data.designer} brands={entry.data.brands} related={related}>
+<Study title={entry.data.title} metaTitle={[entry.data.title, [entry.data.kind, entry.data.location].filter(Boolean).join(', ')].filter(Boolean).join(' — ')} description={entry.data.summary} accent="kitchens" eyebrow={`Kitchen case study${entry.data.location ? ' — ' + entry.data.location : ''}`} hero={entry.data.hero} gallery={entry.data.gallery} facts={[{ label: 'Location', value: entry.data.location }, { label: 'Interior designer', value: entry.data.collaborators.join(', ') }, { label: 'Completed', value: entry.data.date.getFullYear() }]} quote={entry.data.quote} designer={entry.data.designer} brands={entry.data.brands} related={related} links={links}>
   <Content />
 </Study>

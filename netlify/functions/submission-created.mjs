@@ -28,10 +28,13 @@ const FORMS = {
   'tile-samples': { tag: 'tile-samples', interest: 'bathrooms' },
   'kitchen-brochures': { tag: 'kitchen-brochure', interest: 'kitchens' },
   'bathroom-brochures': { tag: 'bathroom-brochure', interest: 'bathrooms' },
+  'kitchen-plans': { tag: 'kitchen-plans', interest: 'kitchens' },
+  'kitchen-callback': { tag: 'kitchen-callback', interest: 'kitchens' },
 };
 
 // Field labels for the enquiry note, in display order. Anything not listed is ignored.
 const NOTE_FIELDS = [
+  ['enquiry_type', 'About'], ['heard', 'Heard about us'], ['page', 'Sent from'],
   ['phone', 'Phone'], ['postcode', 'Postcode'], ['location', 'Location'], ['company', 'Company'], ['role', 'Role'],
   ['room', 'Room'], ['interest', 'Interested in'], ['project_type', 'Project type'], ['project', 'Project'],
   ['scope', 'Scope'], ['units', 'Units'], ['stage', 'Stage'], ['timescale', 'Timescale'], ['preferred', 'Preferred time'],
@@ -134,12 +137,22 @@ export const handler = async (event) => {
     if (both || /kitchen/i.test(room)) tags.push({ name: 'kitchens', status: 'active' });
     if (both || /bath|gessi/i.test(room)) tags.push({ name: 'bathrooms', status: 'active' });
   }
+  // "What is it about?" on every form
+  const about = text(d.enquiry_type);
+  if (/^(kitchen|both)$/i.test(about)) tags.push({ name: 'kitchens', status: 'active' });
+  if (/^(bathroom|both)$/i.test(about)) tags.push({ name: 'bathrooms', status: 'active' });
+  if (/development|trade/i.test(about)) tags.push({ name: 'trade', status: 'active' });
+  if (text(d.heard)) tags.push({ name: `heard: ${text(d.heard).toLowerCase()}`.slice(0, 100), status: 'active' });
   if (optedIn) tags.push({ name: 'newsletter-optin', status: 'active' });
+  // Mailchimp rejects duplicate tag names in one call
+  const uniq = [...new Map(tags.map((t) => [t.name, t])).values()];
+  tags.length = 0; tags.push(...uniq);
   await mc('POST', `${memberPath}/tags`, { tags });
 
   const when = new Date(payload.created_at || Date.now()).toLocaleString('en-GB', { timeZone: 'Europe/London' });
   const lines = [`${payload.form_name} — ${when}`];
   for (const [k, label] of NOTE_FIELDS) if (text(d[k])) lines.push(`${label}: ${text(d[k])}`);
+  if (d.plans) lines.push('Plans: uploaded (open the submission in Netlify Forms to download)');
   lines.push(optedIn ? `Marketing consent: ticked “${CONSENT_WORDING}” on ${text(d.referrer) || 'the website'}${DOUBLE_OPTIN ? ' (confirmation email sent)' : ''}` : 'Marketing consent: not given');
   await mc('POST', `${memberPath}/notes`, { note: lines.join('\n').slice(0, 1000) });
 

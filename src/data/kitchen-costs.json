@@ -1,0 +1,8 @@
+{
+  "_note": "Real, Zest-approved figures only. The block on /kitchens stays hidden until every entry has total, date and covered filled in. total is the full price in pounds including VAT; date is YYYY-MM; fittingSeparate is true if installation was charged separately; study is an optional case-study slug.",
+  "kitchens": [
+    { "label": "A smaller SieMatic kitchen", "total": null, "date": null, "covered": null, "fittingSeparate": null, "study": null },
+    { "label": "An open-plan SieMatic kitchen", "total": null, "date": null, "covered": null, "fittingSeparate": null, "study": null },
+    { "label": "A painted Burbidge kitchen", "total": null, "date": null, "covered": null, "fittingSeparate": null, "study": null }
+  ]
+}

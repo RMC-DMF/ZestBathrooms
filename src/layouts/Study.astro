@@ -7,8 +7,8 @@ import CtaBand from '../components/CtaBand.astro';
 import PersonCard from '../components/PersonCard.astro';
 import type { Accent } from '../data/site';
 import { getEntry } from 'astro:content';
-interface Props { title: string; metaTitle?: string; description: string; accent: Accent; eyebrow: string; hero?: { src: string; alt: string }; gallery?: { src: string; alt: string }[]; facts: { label: string; value?: string | number }[]; quote?: { text: string; by: string }; designer?: string; brands?: string[]; cta?: { label?: string; href?: string; title?: string; text?: string }; related?: { title: string; href: string; image?: string; meta?: string }[] }
-const { title, metaTitle, description, accent, eyebrow, hero, gallery: galleryIn = [], facts, quote, designer, brands = [], cta = {}, related = [] } = Astro.props;
+interface Props { title: string; metaTitle?: string; description: string; accent: Accent; eyebrow: string; hero?: { src: string; alt: string }; gallery?: { src: string; alt: string }[]; facts: { label: string; value?: string | number }[]; quote?: { text: string; by: string }; designer?: string; brands?: string[]; cta?: { label?: string; href?: string; title?: string; text?: string }; related?: { title: string; href: string; image?: string; meta?: string }[]; links?: { label: string; href: string }[] }
+const { title, metaTitle, description, accent, eyebrow, hero, gallery: galleryIn = [], facts, quote, designer, brands = [], cta = {}, related = [], links = [] } = Astro.props;
 const person = designer ? await getEntry('team', designer) : undefined;
 const brandEntries = (await Promise.all(brands.map((b) => getEntry('brands', b)))).filter(Boolean);
 // Each picture once per page: drop gallery entries that repeat the hero or an earlier entry
@@ -36,6 +36,7 @@ const gallery = galleryIn.filter((g) => !seenSrc.has(g.src) && seenSrc.add(g.src
       <div class="study__body prose">
         <slot />
         {quote && <blockquote>{quote.text}<footer class="caption" style="margin-top:12px">— {quote.by}</footer></blockquote>}
+        {links.length > 0 && <nav class="study__next" aria-label="Next steps"><p class="z-eyebrow">Take it further</p><ul>{links.map((l) => <li><a href={l.href}>{l.label} <span aria-hidden="true">→</span></a></li>)}</ul></nav>}
       </div>
     </div>
     {gallery.length > 0 && <section class="wrap study__gallery">
@@ -63,6 +64,10 @@ const gallery = galleryIn.filter((g) => !seenSrc.has(g.src) && seenSrc.add(g.src
   .study__facts dt { color: var(--slate-muted); }
   .study__facts dd { margin: 0; color: var(--ink); }
   .study__body { font-size: 18px; line-height: 1.7; }
+  .study__next { margin-top: var(--space-7); border-top: var(--hairline) solid var(--line); padding-top: var(--space-5); }
+  .study__next ul { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: var(--space-2); }
+  .study__next a { text-decoration: none; }
+  .study__next a:hover { text-decoration: underline; }
   .study__gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); padding-bottom: var(--space-8); }
   .study__gallery figure { margin: 0; }
   .study__gallery figure.wide { grid-column: 1 / -1; }

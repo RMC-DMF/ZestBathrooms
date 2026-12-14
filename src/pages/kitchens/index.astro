@@ -11,6 +11,11 @@ import FAQ from '../../components/FAQ.astro';
 import { getCollection } from 'astro:content';
 import imgs from '../../data/page-images.json';
 import { site } from '../../data/site';
+import KitchenStart from '../../components/KitchenStart.astro';
+import costs from '../../data/kitchen-costs.json';
+// Costed kitchens show only when Zest has supplied every figure: never a partial or made-up price
+const costed = costs.kitchens.every((k) => k.total && k.date && k.covered && k.fittingSeparate !== null) ? costs.kitchens : [];
+const monthYear = (ym: string) => new Date(ym + '-01').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 const studies = (await getCollection('caseStudies', ({ data }) => data.room === 'kitchens' && !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const details = [
   { src: '/images/case-studies/kitchens/walnut-porcelain-kitchen-07.webp', alt: 'Open SieMatic drawer in a walnut island, garden beyond' },
@@ -23,7 +28,7 @@ const details = [
 ];
 const pageHero = '/images/case-studies/kitchens/dark-timber-sea-view-kitchen-01.webp';
 const faqs = [
-  { q: 'What does a SieMatic kitchen cost?', a: 'It depends on the size of the room, the worktop and the appliances more than on the furniture itself, so we price from a specification rather than a list. Come in with your plans or your measurements and we will give you a realistic budget range at the first appointment, before any design work starts.' },
+  { id: 'kitchen-cost', q: 'What does a SieMatic kitchen cost?', a: 'It depends on the size of the room, the worktop and the appliances more than on the furniture itself, so we price from a specification rather than a list. Come in with your plans or your measurements and we will give you a realistic budget range at the first appointment, before any design work starts.' },
   { q: 'Which kitchens do you sell?', a: 'SieMatic first: four displays on the floor in Chester, with Gaggenau, Miele, Siemens, Bora and Quooker built in. For a classic painted kitchen — shaker, in-frame looks, colour to order — we design with Burbidge, made in Coventry by the same family since 1867.' },
   { q: 'Do you install?', a: 'We supply and project-manage, and work with a small group of installers we have used for years. You can use your own installer too.' },
   { q: 'How long does it take?', a: 'SieMatic kitchens are made to order in Germany, so the lead time runs from the day the specification is signed off. We confirm the current factory lead time when we design, and plan the survey, delivery and installation around it so nothing arrives before the room is ready.' },
@@ -44,10 +49,53 @@ const faqs = [
   <Work accent="kitchens" eyebrow="Recent kitchens" title="Designed in Chester, fitted across the North West." href="/kitchens/case-studies" linkLabel={`All ${studies.length} kitchen case studies`} items={studies.slice(0, 3).map((s) => ({ title: s.data.title, href: `/kitchens/case-studies/${s.id.split('/').pop()}`, image: s.data.hero?.src === pageHero ? s.data.gallery?.[0]?.src : s.data.hero?.src, alt: s.data.hero?.src === pageHero ? s.data.gallery?.[0]?.alt : s.data.hero?.alt, tags: [s.data.kind ?? 'Kitchen', s.data.location?.split(',')[0], s.data.designer && `Designed by ${s.data.designer}`].filter(Boolean) as string[] }))} />
   <Editorial overlap tone="light" accent="kitchens" image="/images/pages/black-tempest-stone-worktop-and-smoked-oak-siematic-units-zest.jpg" alt="The 2026 SieMatic display in graphite smoked oak with a Black Tempest stone island, Zest showroom" detail="/images/pages/smoked-oak-siematic-fronts-with-a-brass-light-channel-close-up.webp" detailAlt="Smoked-oak SieMatic drawer fronts with a brass light channel, close up" position="50% 50%" eyebrow="The process" title="One studio, from the first sketch to the last handle." text="The design service is free: an hour in the showroom, a survey, then layouts, 3D visuals and a specification with every product named — before anything is ordered. The people who drew it stay involved through installation." href="/design-service" linkLabel="How it works" />
   <FullBleed accent="kitchens" image="/images/pages/our-showroom-67.webp" alt="SieMatic island with a grey stone worktop and leather bar stools, Zest showroom" position="50% 60%" eyebrow="The showroom" title="Four SieMatic kitchens, on the floor in Chester." text="Stand in them, open the drawers, see Gaggenau and Miele built into the runs. The quickest way to know what you want is an hour among the real thing." cta={{ label: 'Plan a visit', href: '/about/showroom' }} minHeight="80vh" shade="left" />
+  <section class="wrap section kvisit">
+    <div class="kvisit__col">
+      <span class="z-eyebrow">On display</span>
+      <h2>What's on the floor.</h2>
+      <p>Around a thousand square feet of kitchen on the ground floor: four SieMatic displays, each a different answer. Among them are the 2026 scheme in graphite smoked oak with a Black Tempest stone island, a marble island, and a walnut-and-white family kitchen.</p>
+      <p>The appliances are built into the runs rather than standing on a shelf, so you judge the whole kitchen, not a door sample:</p>
+      <ul class="kvisit__list">
+        <li><a href="/brands/gaggenau">Gaggenau</a> ovens, cooktops and wine cabinets</li>
+        <li><a href="/brands/miele">Miele</a> ovens and refrigeration</li>
+        <li><a href="/brands/siemens">Siemens</a> ovens, induction and dishwashers</li>
+        <li><a href="/brands/bora">Bora</a> hobs that draw steam down through the surface</li>
+        <li><a href="/brands/quooker">Quooker</a> boiling-water taps</li>
+      </ul>
+    </div>
+    <div class="kvisit__col">
+      <span class="z-eyebrow">Your first visit</span>
+      <h2>What the first hour involves.</h2>
+      <ol class="kvisit__steps">
+        <li><strong>An hour with a kitchen designer</strong>, among the real displays rather than samples. Bring a plan, photos or nothing at all.</li>
+        <li><strong>A realistic budget range.</strong> Come in with plans or measurements and we will give you one at that first appointment, before any design work starts.</li>
+        <li><strong>If you want to go ahead,</strong> we book a survey: we measure the room, look at services and light, and agree what it has to do for you. Layouts, 3D visuals and a written specification follow.</li>
+        <li><strong>No design fee at any stage.</strong> The appointment, survey, drawings and specification are free.</li>
+      </ol>
+      <div class="cluster"><a class="z-btn z-btn--primary" href="/book-a-design-appointment">Book a free design appointment</a><a class="z-btn z-btn--secondary" href="/about/showroom">Plan a visit</a></div>
+      <p class="caption" style="margin-top:var(--space-3)">You can also walk in Monday to Saturday. Booking an hour means the right designer is free when you arrive.</p>
+    </div>
+  </section>
   <Gallery images={details} max={6} eyebrow="Details" title="The parts you touch every day." />
   <Feature image={imgs.siematic.collections.urban} alt="SieMatic Urban kitchen" eyebrow="Money" title="What a kitchen costs, before you book." tone="stone">
-    <p>Ranges, not quotes — but real ones, from kitchens we have designed and fitted, and an honest account of what moves the number.</p>
-    <div class="cluster"><a class="z-btn z-btn--link" href="/kitchens/brochures">Request brochures <svg class="z-btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg></a></div>
+    {costed.length > 0
+      ? <p>Real figures from kitchens we have designed and supplied, with what each one covered.</p>
+      : <p>We price from a specification rather than a list, because the room, the worktop and the appliances move the number more than the furniture does. The answer below explains how, and the first appointment gives you a realistic budget range before any design work starts.</p>}
+    <div class="cluster"><a class="z-btn z-btn--link" href="#kitchen-cost">What does a SieMatic kitchen cost? <svg class="z-btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg></a><a class="z-btn z-btn--secondary" href="/book-a-design-appointment">Book a free design appointment</a></div>
   </Feature>
+  {costed.length > 0 && <section class="wrap section kcost" aria-label="Three costed kitchens"><div class="kcost__grid">{costed.map((k) => <div class="kcost__card"><h3>{k.label}</h3><p class="kcost__total">£{Number(k.total).toLocaleString('en-GB')} <span class="caption">including VAT</span></p><p class="caption">{monthYear(String(k.date))}</p><p>{k.covered}</p><p class="caption">{k.fittingSeparate ? 'Fitting was priced separately.' : 'Fitting was included.'}</p>{k.study && <a href={`/kitchens/case-studies/${k.study}`}>See the kitchen</a>}</div>)}</div></section>}
+  <KitchenStart page="/kitchens" />
   <section class="wrap section"><div style="max-width:720px"><div class="z-heading" style="margin-bottom:var(--space-6)"><span class="z-eyebrow">Questions</span><h2>Before you book</h2></div><FAQ items={faqs} openFirst /></div></section>
 </Page>
+<style>
+  .kvisit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-9); align-items: start; }
+  .kvisit__col { display: flex; flex-direction: column; gap: var(--space-4); font-size: 17px; line-height: 1.65; color: var(--slate); }
+  .kvisit__col h2 { color: var(--ink); }
+  .kvisit__list { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+  .kvisit__steps { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-3); }
+  .kvisit__steps strong { color: var(--ink); font-weight: 600; }
+  .kcost__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+  .kcost__card { border-top: var(--hairline) solid var(--line); padding-top: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+  .kcost__total { font-size: 28px; color: var(--ink); }
+  @media (max-width: 900px) { .kvisit, .kcost__grid { grid-template-columns: 1fr; gap: var(--space-7); } }
+</style>
