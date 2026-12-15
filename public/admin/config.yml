@@ -19,9 +19,6 @@ locale: en
 
 media_folder: public/images/journal
 public_folder: /images/journal
-media_library:
-  max_file_size: 3000000   # 3 MB: photos straight off a camera need resizing first
-
 slug:
   encoding: ascii
   clean_accents: true
@@ -70,7 +67,7 @@ collections:
         widget: object
         required: false
         fields:
-          - { label: Photo, name: src, widget: image, choose_url: false, hint: "Landscape, at least 1600 px wide, under 3 MB" }
+          - { label: Photo, name: src, widget: image, choose_url: false, hint: "Landscape, at least 1600 px wide, under 3 MB", media_library: { config: { max_file_size: 3000000 } } }
           - { label: "Describe the photo (for people who can't see it)", name: alt, widget: string, hint: "e.g. SieMatic SLX kitchen in graphite oak with a stone island" }
       - label: Brands mentioned
         name: tags
