@@ -67,6 +67,12 @@ const { image, alt, detail, detailAlt = '', eyebrow, title, text, href, linkLabe
     .ed--overlap .ed__detail { left: calc(clamp(40px, 3.5vw, 96px) - ((100vw - var(--container)) / 2 + var(--gutter))); width: clamp(240px, 14vw, 380px); }
     .ed--overlap.ed--flip .ed__detail { left: auto; right: calc(clamp(40px, 3.5vw, 96px) - ((100vw - var(--container)) / 2 + var(--gutter))); }
   }
+  /* The step off the photograph is measured from the detail's own height, not the photograph's, so on wide screens it
+     can't outgrow the section's bottom padding and be cut off by the next section (seen at 2560px on /kitchens) */
+  @media (min-width: 900px) {
+    .ed--overlap { padding-bottom: 200px; }
+    .ed--overlap .ed__detail { bottom: 0; transform: translateY(30%); }
+  }
   @media (min-width: 900px) { .ed--overlap .ed__title { margin-left: -46%; max-width: 700px; } .ed--overlap.ed--flip .ed__title { margin-left: 0; margin-right: -46%; } .ed--overlap .ed__title { font-size: clamp(44px, 5.6vw, 84px); line-height: .96; } }
   .ed__title { font-size: clamp(36px, 4.4vw, 64px); line-height: 1.0; font-weight: 300; letter-spacing: -0.015em; font-variation-settings: 'opsz' 144; max-width: 520px; text-wrap: balance; }
   .ed--dark .ed__title { color: var(--on-panel); }
