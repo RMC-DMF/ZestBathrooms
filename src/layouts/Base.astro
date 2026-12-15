@@ -80,6 +80,10 @@ const breadcrumbs = (() => {
 <!doctype html>
 <html lang="en-GB" data-theme={dark ? 'dark' : 'light'}>
   <head>
+    <script is:inline>
+      // Netlify Identity emails (invite, password reset) link to the homepage: hand them to the journal editor
+      if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace('/admin/' + location.hash);
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>

@@ -1,0 +1,83 @@
+# Decap CMS: lets Zest edit the journal at /admin. Saving commits to the repo; Netlify rebuilds.
+# Sign-in is Netlify Identity (invite only) + Git Gateway, so editors need no GitHub account.
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    create: "Journal: new post “{{slug}}” (via /admin)"
+    update: "Journal: update “{{slug}}” (via /admin)"
+    delete: "Journal: delete “{{slug}}” (via /admin)"
+    uploadMedia: "Upload “{{path}}” (via /admin)"
+    deleteMedia: "Delete “{{path}}” (via /admin)"
+
+# Drafts → In review → Ready. Nothing goes live until "Publish" is pressed.
+publish_mode: editorial_workflow
+site_url: https://zestbathroomsandkitchens.co.uk
+display_url: https://zestbathroomsandkitchens.co.uk
+logo_url: /images/brand/zest-logo-slate.png
+locale: en
+
+media_folder: public/images/journal
+public_folder: /images/journal
+media_library:
+  max_file_size: 3000000   # 3 MB: photos straight off a camera need resizing first
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: journal
+    label: Journal
+    label_singular: Journal post
+    description: "Posts appear on /journal. Saving sends a draft for review; Publish puts it live in about a minute."
+    folder: src/content/journal
+    create: true
+    delete: false
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    preview_path: "journal/{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+    fields:
+      - { label: Title, name: title, widget: string, pattern: ['^(?![\s\S]*\[(?:TBC|TBD|TODO|confirm|X|insert|replace|placeholder|area copy)\b)[\s\S]*$', 'Remove the note in square brackets before publishing'] }
+      - { label: Summary, name: summary, widget: text, hint: "One or two sentences, shown on the journal page and in Google. Up to 220 characters.", pattern: ['^(?![\s\S]*\[(?:TBC|TBD|TODO|confirm|X)\b)[\s\S]{20,220}$', 'Between 20 and 220 characters, with no notes in square brackets'] }
+      - { label: Date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false, picker_utc: true }
+      - { label: Updated, name: updated, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false, picker_utc: true, required: false, hint: "Only if you have changed an older post" }
+      - label: Author
+        name: author
+        widget: select
+        required: false
+        options:
+          - { label: "Bill Chesters", value: bill-chesters }
+          - { label: "Charlene Maguire", value: charlene-maguire }
+          - { label: "Craig Taylor", value: craig-taylor }
+          - { label: "Eddie Lever", value: eddie-lever }
+          - { label: "Erika Langford", value: erika-langford }
+          - { label: "Grant Hewlett", value: grant-hewlett }
+          - { label: "Karen Durnall", value: karen-durnall }
+          - { label: "Laura Cornelius", value: laura-cornelius }
+          - { label: "Mark Brindle", value: mark-brindle }
+          - { label: "Mark Carey", value: mark-carey }
+          - { label: "Matt Whitehead", value: matt-whitehead }
+          - { label: "Sarah Williams", value: sarah-williams }
+          - { label: "Tom Lever", value: tom-lever }
+      - label: Main photo
+        name: hero
+        widget: object
+        required: false
+        fields:
+          - { label: Photo, name: src, widget: image, choose_url: false, hint: "Landscape, at least 1600 px wide, under 3 MB" }
+          - { label: "Describe the photo (for people who can't see it)", name: alt, widget: string, hint: "e.g. SieMatic SLX kitchen in graphite oak with a stone island" }
+      - label: Brands mentioned
+        name: tags
+        widget: select
+        multiple: true
+        required: false
+        options: [artelinea, axor, azulejos-benadresa, bette, bora, burbidge, burlington, cielo, coalbrook, crosswater, duravit, effe, emilgroup, energieker, gaggenau, gessi, glass-design, hansgrohe, imola, lefroy-brooks, matki, merlyn, miele, mirage, museum-surfaces, novabell, novello, oasis, peronda, quooker, samuel-heath, siematic, siemens, sunshower, thomas-crapper, victoria-albert, villeroy-boch]
+      - { label: Body, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], modes: [rich_text], pattern: ['^(?![\s\S]*\[(?:TBC|TBD|TODO|confirm|X|insert|replace|placeholder|area copy)\b)[\s\S]*$', 'Remove notes in square brackets, like [TBC], before publishing. The site will not build with them in.'] }
+      - { label: Draft, name: draft, widget: hidden, default: false }
+      - { label: Decision, name: decision, widget: hidden, default: keep }
