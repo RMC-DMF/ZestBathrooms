@@ -1,6 +1,64 @@
 ---
 import Page from '../layouts/Page.astro';
+import { site } from '../data/site';
+const updated = '15 December 2026';
 ---
-<Page title="Privacy Policy" description="How Zest Bathrooms & Kitchens Ltd uses personal information." eyebrow="Legal" heading="Privacy policy." cta={false}>
-  <section class="wrap section" style="padding-top:0"><div class="prose"><p>[Replace with the UK privacy policy — single version, reviewed for the forms on this site: general enquiry, design appointment, brochures, project registration, newsletter. Controller: Zest Bathrooms &amp; Kitchens Ltd, 2–6 Brookdale Place, Chester CH1 3DY. The legacy EU/UK duplicates have been retired.]</p></div></section>
+<Page title="Privacy Policy" description="How Zest Bathrooms & Kitchens Ltd uses the personal information you give us through this website and in the showroom." eyebrow="Legal" heading="Privacy policy." cta={false}>
+  <section class="wrap section" style="padding-top:0"><div class="prose">
+    <p class="caption">Last updated {updated}</p>
+
+    <h2>Who we are</h2>
+    <p>Zest Bathrooms &amp; Kitchens Ltd ("Zest", "we") is responsible for the personal information described here. You can contact us about it at {site.address.street}, {site.address.locality} {site.address.postcode}, by email at <a href={`mailto:${site.email}`}>{site.email}</a> or by phone on <a href={site.phoneHref}>{site.phone}</a>.</p>
+
+    <h2>What we collect</h2>
+    <p>We collect what you give us when you contact us through this website, by phone, by email or in the showroom. On the website that is through these forms:</p>
+    <ul>
+      <li>booking a design appointment, and the trade and project enquiry form;</li>
+      <li>the general contact form;</li>
+      <li>requesting kitchen or bathroom brochures, or tile samples;</li>
+      <li>sending us your kitchen plans, or asking a kitchen designer to call you.</li>
+    </ul>
+    <p>Depending on the form, that can include your name, email address, phone number, postcode or delivery address, company and role, details of your project and timescale, how you heard about us, and any plans or drawings you upload. When a form is sent, our form provider also records the date and time, your IP address and the page you sent it from, which helps us block spam.</p>
+    <p>If you become a customer, we also keep the information needed to design, supply and install your kitchen or bathroom, such as the survey, drawings, specification, orders, invoices and delivery and installation details.</p>
+
+    <h2>How we use it, and why we are allowed to</h2>
+    <ul>
+      <li><strong>To answer your enquiry and do what you asked</strong>: arrange an appointment, send brochures or samples, call you back, or prepare a design and quotation. We do this because you asked us to, as steps before a possible contract with you.</li>
+      <li><strong>To carry out a contract with you</strong> if you go ahead: ordering, delivery, installation, aftercare and guarantees.</li>
+      <li><strong>To keep a record of enquiries and follow them up</strong>, so a request isn't missed and we can see how people find us. This is in our legitimate interests as a business, and we keep it proportionate.</li>
+      <li><strong>To send news and offers by email</strong>, only if you tick the box on a form or otherwise tell us you want them. This is based on your consent, and you can withdraw it at any time with the unsubscribe link in every email or by contacting us.</li>
+      <li><strong>To meet legal obligations</strong>, such as keeping accounting records.</li>
+    </ul>
+    <p>We do not sell your information, and we do not use it for automated decision-making or profiling.</p>
+
+    <h2>Who handles it for us</h2>
+    <p>We use a small number of service providers who process information on our behalf and only on our instructions:</p>
+    <ul>
+      <li><strong>Netlify</strong>, which hosts this website and receives and stores what you send through its forms, including uploaded files;</li>
+      <li><strong>Mailchimp</strong> (Intuit), where we keep our record of enquiries and from which we send emails to people who have asked for them;</li>
+      <li>our email provider, which delivers form notifications and our replies to our team.</li>
+    </ul>
+    <p>We also share details with suppliers, manufacturers and installers where that is needed to fulfil your order, and with our professional advisers or authorities where the law requires it.</p>
+
+    <h2>Transfers outside the UK</h2>
+    <p>Netlify and Mailchimp are based in the United States, so your information may be stored or processed there. Mailchimp is certified under the UK Extension to the EU–US Data Privacy Framework, which UK law recognises as giving adequate protection. Where a provider is not covered by that framework, we rely on the contract clauses approved for UK transfers.</p>
+
+    <h2>How long we keep it</h2>
+    <ul>
+      <li><strong>Enquiries that don't go ahead</strong>: while we are dealing with them and for as long as a follow-up is reasonable, after which we delete or anonymise them. We review these records regularly.</li>
+      <li><strong>Customers</strong>: for as long as needed for the contract, aftercare and guarantees, and accounting records for six years, as UK law requires.</li>
+      <li><strong>Email news</strong>: until you unsubscribe. After that we keep only your email address on a suppression list, so we don't email you again by mistake.</li>
+      <li><strong>Uploaded plans</strong>: while we are working on your enquiry or project.</li>
+    </ul>
+
+    <h2>Your rights</h2>
+    <p>You can ask us for a copy of the information we hold about you, and ask us to correct it, delete it, restrict how we use it or pass it to you in a portable form. You can object to us using it for our legitimate interests, and you can withdraw consent to marketing at any time. To do any of these, contact us using the details above. We will reply within one month.</p>
+    <p>If you are unhappy with how we have handled your information, please tell us first so we can put it right. You also have the right to complain to the Information Commissioner's Office: <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk/make-a-complaint</a>, or 0303 123 1113.</p>
+
+    <h2>Cookies</h2>
+    <p>This website does not set cookies or use analytics or advertising tracking. See our <a href="/cookies">cookies page</a>.</p>
+
+    <h2>Changes</h2>
+    <p>We will update this page if the way we use personal information changes. The date at the top shows when it was last revised.</p>
+  </div></section>
 </Page>

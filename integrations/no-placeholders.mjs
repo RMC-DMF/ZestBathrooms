@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 // Named editor notes, plus any long bracketed sentence (a rendered page has no markdown links left in it)
 const PLACEHOLDER = /\[(?:area copy|confirm|tbc|tbd|todo|placeholder|replace|insert|x)\b[^\]]*\]|\[[A-Z][^\]]{40,}\]/gi;
-const KNOWN = new Set(['privacy.html']); // logged: privacy policy text still to come from Zest
+const KNOWN = new Set([]); // pages with a placeholder already logged with Zest (none at present)
 
 async function* html(dir, base = dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
